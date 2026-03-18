@@ -1,0 +1,285 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Refined Color Palette */
+  --ink: #0a0f12; /* Deeper, richer charcoal */
+  --midnight: #101a1d;
+  --cream: #f5f0e8;
+  --gold: #d4af37; /* More vibrant gold */
+  --rust: #c0533a;
+  --mist: #d8d3c9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 3rem;
+  background: rgba(10, 15, 18, 0.8);
+  backdrop-filter: blur(10px); /* Modern frosted effect */
+}
+
+.nav-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--mist);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+/* ── HERO (Centered & Enhanced) ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; /* Aligns items to the horizontal center */
+  text-align: center; /* Centers the text lines */
+  padding: 8rem 2rem 4rem;
+  overflow: hidden;
+  /* Attractive Gradient Background */
+  background: radial-gradient(
+    circle at center,
+    var(--midnight) 0%,
+    var(--ink) 100%
+  );
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(212, 175, 55, 0.05) 0%,
+    transparent 50%
+  );
+  z-index: 0;
+}
+
+.hero-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-headline {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 900px; /* Wider for centering */
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.9s ease 0.1s both;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold);
+  display: block; /* Moves "Rise" to its own line for impact */
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  max-width: 50ch;
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--mist);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1s ease 0.25s both;
+}
+
+.hero-cta {
+  margin-top: 3.5rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 2px solid var(--gold);
+  border-radius: 50px; /* Pill shape for modern look */
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* ── TICKER & OTHER SECTIONS ── */
+.ticker-wrapper {
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 1.5rem 0;
+  overflow: hidden;
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.ticker-track {
+  display: flex;
+  gap: 4rem;
+  animation: ticker 40s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-track span {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.quotes-section {
+  padding: 8rem 3rem;
+  text-align: center;
+}
+.section-header {
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-top: 1rem;
+}
+
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.quote-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  padding: 4rem 2rem;
+  transition: all 0.4s ease;
+  text-align: left;
+}
+
+.quote-card:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.05);
+  transform: translateY(-10px);
+}
+
+.big-quote {
+  padding: 12rem 2rem;
+  background: var(--midnight);
+  text-align: center;
+}
+
+footer {
+  padding: 4rem 3rem;
+  background: var(--ink);
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-headline {
+    font-size: 3.5rem;
+  }
+}
+
+#pictures h3 {
+  text-align: center;
+  font-size: 40px;
+}
+#pictures,
+img {
+  text-align: center;
+}

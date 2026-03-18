@@ -1,0 +1,795 @@
+:root {
+  --ink: #0e0c0a;
+  --paper: #faf6ef;
+  --amber: #e8841a;
+  --amber-light: #f5a94a;
+  --amber-glow: #fde4b5;
+  --sienna: #8b3a1c;
+  --cream: #f2ead8;
+  --muted: #7a6f63;
+  --card-bg: #fffdf7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ─── NAV ─── */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 5%;
+  border-bottom: 1px solid rgba(14, 12, 10, 0.08);
+  position: sticky;
+  top: 0;
+  background: rgba(250, 246, 239, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--amber);
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav ul a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+  color: var(--ink);
+}
+nav ul a.active {
+  border-bottom: 2px solid var(--amber);
+  padding-bottom: 2px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 72vh;
+  overflow: hidden;
+}
+
+.hero-left {
+  padding: 8% 6% 8% 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.8rem;
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--amber);
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 440px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 0.85rem 2rem;
+  background: var(--amber);
+  color: #fff;
+  border: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--sienna);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero-right {
+  position: relative;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Decorative book stack illustration */
+.book-stack {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.book {
+  position: absolute;
+  border-radius: 3px 10px 10px 3px;
+  box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.b1 {
+  width: 155px;
+  height: 220px;
+  background: var(--sienna);
+  bottom: 20px;
+  left: 50px;
+  transform: rotate(-6deg);
+}
+.b2 {
+  width: 145px;
+  height: 200px;
+  background: var(--amber);
+  bottom: 40px;
+  left: 70px;
+  transform: rotate(2deg);
+}
+.b3 {
+  width: 138px;
+  height: 190px;
+  background: #2c4a3e;
+  bottom: 60px;
+  left: 62px;
+  transform: rotate(-1deg);
+}
+
+.b1::after,
+.b2::after,
+.b3::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.hero-right::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--amber-glow);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.hero-right > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── STATS STRIP ─── */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 2.5rem 8%;
+  background: var(--ink);
+  color: var(--paper);
+  animation: fadeUp 1s 0.3s ease both;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--amber);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.55);
+  margin-top: 0.2rem;
+}
+
+/* ─── CATEGORIES ─── */
+.section {
+  padding: 5rem 8%;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.section-title span {
+  color: var(--amber);
+}
+
+.see-all {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--amber);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--amber);
+  padding-bottom: 1px;
+}
+
+.categories {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.cat-pill {
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid rgba(14, 12, 10, 0.15);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--ink);
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+/* ─── BOOKS GRID ─── */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.book-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(14, 12, 10, 0.07);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.7s ease both;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(14, 12, 10, 0.12);
+}
+
+.book-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.book-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.book-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.book-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.book-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.book-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.book-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.25;
+  color: #fff;
+  z-index: 1;
+  position: relative;
+}
+
+.cover-author {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.badge-new,
+.badge-popular {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.badge-new {
+  background: #fff;
+  color: var(--sienna);
+}
+.badge-popular {
+  background: var(--amber);
+  color: #fff;
+}
+
+/* Book cover color themes */
+.cover-1 {
+  background: linear-gradient(145deg, #1a3a2e, #2c6b4f);
+}
+.cover-2 {
+  background: linear-gradient(145deg, #7a1c1c, var(--sienna));
+}
+.cover-3 {
+  background: linear-gradient(145deg, #1c2a4a, #2d4a8e);
+}
+.cover-4 {
+  background: linear-gradient(145deg, #4a2c1a, #8b5e3c);
+}
+.cover-5 {
+  background: linear-gradient(145deg, #2a1a4a, #5e3c8b);
+}
+.cover-6 {
+  background: linear-gradient(145deg, #1a3a3a, #2c6b6b);
+}
+
+.cover-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+.book-info {
+  padding: 1.2rem 1.3rem 1.4rem;
+  border-top: 1px solid rgba(14, 12, 10, 0.06);
+}
+
+.book-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+.book-info .author {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.book-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.pages {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.download-btn {
+  width: 100%;
+  padding: 0.7rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.download-btn:hover {
+  background: var(--amber);
+}
+
+/* ─── FEATURED BOOK ─── */
+.featured-section {
+  padding: 5rem 8%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.featured-inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.featured-cover {
+  width: 220px;
+  aspect-ratio: 3/4;
+  background: linear-gradient(145deg, #c75c0d, var(--amber));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.4);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.featured-cover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.featured-cover .cover-title {
+  font-size: 1.35rem;
+}
+
+.featured-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.featured-label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--amber);
+}
+
+.featured-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+.featured-content .by {
+  font-size: 0.9rem;
+  color: rgba(250, 246, 239, 0.55);
+  margin-bottom: 1.5rem;
+}
+
+.featured-content p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(250, 246, 239, 0.75);
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+
+.featured-content .btn-primary {
+  background: var(--amber);
+}
+.featured-content .btn-primary:hover {
+  background: var(--amber-light);
+}
+
+/* ─── QUOTE STRIP ─── */
+.quote-strip {
+  padding: 4rem 8%;
+  background: var(--amber-glow);
+  text-align: center;
+}
+
+.quote-strip blockquote {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sienna);
+  max-width: 780px;
+  margin: 0 auto 1rem;
+}
+
+.quote-strip cite {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-style: normal;
+}
+
+/* ─── NEWSLETTER ─── */
+.newsletter {
+  padding: 5rem 8%;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.newsletter-text {
+  flex: 1;
+  min-width: 240px;
+}
+
+.newsletter-text h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.newsletter-text p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.newsletter-form {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  gap: 0;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid rgba(14, 12, 10, 0.2);
+  border-right: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  outline: none;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--amber);
+}
+
+.newsletter-form button {
+  padding: 0.9rem 1.6rem;
+  background: var(--amber);
+  color: #fff;
+  border: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover {
+  background: var(--sienna);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid rgba(14, 12, 10, 0.1);
+  padding: 2rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .logo {
+  font-size: 1.1rem;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-right {
+    height: 300px;
+  }
+  .stats {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .featured-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .featured-cover {
+    width: 180px;
+    margin: 0 auto;
+  }
+  nav ul {
+    display: none;
+  }
+}
